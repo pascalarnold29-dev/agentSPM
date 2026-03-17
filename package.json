@@ -1,0 +1,11 @@
+{
+  "name": "restaurant-qr-ordering",
+  "version": "1.0.0",
+  "description": "QR based restaurant ordering app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "license": "MIT"
+}

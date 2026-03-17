@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant QR Ordering</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <h1>Restaurant QR Ordering</h1>
+      <nav>
+        <a href="/admin">Admin</a>
+        <a href="/menu">Customer</a>
+        <a href="/kitchen">Kitchen</a>
+      </nav>
+      <section id="content"></section>
+    </main>
+
+    <template id="admin-template">
+      <h2>Create / Upload Menu</h2>
+      <form id="restaurant-form">
+        <input name="name" placeholder="Restaurant Name" required />
+        <input name="tableCount" type="number" min="1" value="10" required />
+        <textarea
+          name="menuJson"
+          required
+          rows="10"
+        >[
+  {"name":"Margherita Pizza","price":10,"options":["Extra Cheese","Gluten Free"]},
+  {"name":"Caesar Salad","price":8,"options":["Chicken","No Croutons"]}
+]</textarea>
+        <button type="submit">Save Restaurant</button>
+      </form>
+      <div id="admin-feedback"></div>
+      <h3>Restaurant Links + QR codes</h3>
+      <div id="restaurant-list"></div>
+    </template>
+
+    <template id="menu-template">
+      <h2>Customer Menu</h2>
+      <div id="menu-state"></div>
+      <div id="menu-items"></div>
+      <button id="submit-order">Place Order</button>
+      <div id="menu-feedback"></div>
+    </template>
+
+    <template id="kitchen-template">
+      <h2>Kitchen / Waitress Dashboard</h2>
+      <label>
+        Restaurant ID
+        <input id="kitchen-restaurant-id" placeholder="rest_xxxxx" />
+      </label>
+      <button id="load-orders">Load Orders</button>
+      <div id="order-list"></div>
+    </template>
+
+    <script src="/main.js"></script>
+  </body>
+</html>
